@@ -87,9 +87,12 @@ function padronizaCircuit(text) {
 		.replace(/(Residencial Mario Franco)[\n\t]*105	Rua Dez	Condomínio Residencial Mário Franco/gi, '$1')
 		.replace(/(Residencial Estância dos Ipês),\t+-427, Residencial, Uberaba,minas Gerais/gi, '$1\t')
 		.replace(/(Residencial Estância dos Ipês),\t+-427, Residencial\tminas Gerais/gi, '$1\t')
+		.replace(/(Ozanan|Parque das Laranjeiras(?: I+)?)\tminas Gerais\t?/gi, '$1\t')
 		.replace(/((?:Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial Mário Franco)\t)minas Gerais/gi, '$1\t')
 		.replace(/(?<=(?:^|\n)\d+\t)(Condomínio Estância dos Ipês|Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial M[áa]rio Franco|Residencial M[áa]rio Franco)\t+(\d{5}-\d{3})/gi, '$1\t\t\t$2')
 		.replace(/(?<=(?:^|\n)\d+\t)(Condomínio Estância dos Ipês|Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial M[áa]rio Franco|Residencial M[áa]rio Franco)\t+(\d\d:\d\d)/gi, '$1\t\t\t\t$2')
+		.replace(/Rua Dez\t+(Condomínio Residencial Mário Franco)/gi, '$1')
+		.replace(/(Téles Mendes	)(\d+)\t+Rua Doutor/gi, '$1$2')
 		.replace(/(Alonso Téles Mendes)[ \n]*(\d{3,})\t+/gi, '$1\t$2\t')
 		.replace(/(Aurotec)\t(Avenida Márcia Helena Moreira Silva)\tCondomínio Residencial Mário Franco/gi, '$1\t\t$2')
 		.replace(/(Rua Luís Próspero)[\n\t]*(\d+)\t+Rua Luiz Próspero/gi, '$1\t$2')
@@ -466,6 +469,18 @@ function corrigirPalavras(texto) {
 		{ correto: 'Cristovão', base: 'Cristovão' },
 		{ correto: 'Lamartine', base: 'Lamartine' },
 		{ correto: 'fundo', base: 'fundo' },
+		{ correto: 'Vereador', base: 'Vereador' },
+		{ correto: 'Jesus', base: 'Jesus' },
+		{ correto: 'Alberto', base: 'Alberto' },
+		{ correto: 'Kenedy', base: 'Kenedy' },
+		{ correto: 'Conceição', base: 'Conceição' },
+		{ correto: 'Corrêa', base: 'Corrêa' },
+		{ correto: 'Clara', base: 'Clara' },
+		{ correto: 'Avelino', base: 'Avelino' },
+		{ correto: 'Menezes', base: 'Menezes' },
+		{ correto: 'Coelho', base: 'Coelho' },
+		{ correto: 'Frange', base: 'Frange' },
+		{ correto: 'relógio', base: 'relógio' },
 	];
 
 	for (const { correto, base } of regras) {
