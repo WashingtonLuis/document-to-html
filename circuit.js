@@ -131,6 +131,7 @@ function padronizaCircuit(text) {
 		.replace(/([A-Za-zÀ-ÿ]+)\n([A-Za-zÀ-ÿ]+)/g,'$1$2')
 		.replace(/&amp;/g,'&')
 		.replace(/(MARELI Transportes & Logística)[\n ]+(10)\t(Avenida André Crozara)/gi, '$1\t$2\t$3')
+		.replace(/\t{2,}380/gi, '\t380')
 		.replace(/\n(\d+[a-z])/g, '\t$1')
 		.replace(/(\d\d:\d\d)(\d+)/gi, '$1\t$2')
 		;
