@@ -87,7 +87,7 @@ function padronizaCircuit(text) {
 		.replace(/(Residencial Mario Franco)[\n\t]*105	Rua Dez	Condomínio Residencial Mário Franco/gi, '$1')
 		.replace(/(Residencial Estância dos Ipês),\t+-427, Residencial, Uberaba,minas Gerais/gi, '$1\t')
 		.replace(/(Residencial Estância dos Ipês),\t+-427, Residencial\tminas Gerais/gi, '$1\t')
-		.replace(/(Ozanan|Parque das Laranjeiras(?: I+)?)\tminas Gerais\t?/gi, '$1\t')
+		.replace(/(Ozanan|Parque das Laranjeiras(?: I+)?|Laranjeiras(?: I+)?|Parque das Américas|Conj\. Margarida Rosa Azevedo)\tminas Gerais\t?/gi, '$1\t')
 		.replace(/((?:Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial Mário Franco)\t)minas Gerais/gi, '$1\t')
 		.replace(/(?<=(?:^|\n)\d+\t)(Condomínio Estância dos Ipês|Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial M[áa]rio Franco|Residencial M[áa]rio Franco)\t+(\d{5}-\d{3})/gi, '$1\t\t\t$2')
 		.replace(/(?<=(?:^|\n)\d+\t)(Condomínio Estância dos Ipês|Estância dos Ipês|Residencial Estância dos Ipês|Condomínio Residencial M[áa]rio Franco|Residencial M[áa]rio Franco)\t+(\d\d:\d\d)/gi, '$1\t\t\t\t$2')
@@ -481,6 +481,7 @@ function corrigirPalavras(texto) {
 		{ correto: 'Coelho', base: 'Coelho' },
 		{ correto: 'Frange', base: 'Frange' },
 		{ correto: 'relógio', base: 'relógio' },
+		{ correto: 'Custódio', base: 'Custódio' },
 	];
 
 	for (const { correto, base } of regras) {
